@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Debate</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  padding:24px;
+
+  background:#0b0d14;
+
+  color:white;
+
+  font-family:Arial,sans-serif;
+
+}
+
+header{text-align:center;margin:25px 0 35px}
+
+header h1{font-size:30px;color:#a78bfa}
+
+header p{color:#999}
+
+.panel{
+
+  background:#171b28;
+
+  padding:20px;
+
+  border-radius:18px;
+
+  margin-bottom:18px;
+
+}
+
+.models{display:flex;gap:12px}
+
+.model{
+
+  flex:1;
+
+  background:#252b3c;
+
+  padding:16px 8px;
+
+  border-radius:14px;
+
+  text-align:center;
+
+}
+
+.model strong{display:block;margin-bottom:8px}
+
+label{display:block;margin:15px 0 8px}
+
+input,select{
+
+  width:100%;
+
+  padding:14px;
+
+  border-radius:10px;
+
+  border:1px solid #41475b;
+
+  background:#0e1220;
+
+  color:white;
+
+  font-size:16px;
+
+}
+
+button{
+
+  width:100%;
+
+  padding:15px;
+
+  border:0;
+
+  border-radius:12px;
+
+  background:#8b5cf6;
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:bold;
+
+  margin-top:15px;
+
+}
+
+#result{line-height:1.6;color:#ddd}
+
+footer{text-align:center;color:#777;margin-top:35px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>AI DEBATE</h1>
+
+<p>Dos inteligencias artificiales. Una conversación.</p>
+
+</header>
+
+<div class="panel">
+
+<h2>Participantes</h2>
+
+<div class="models">
+
+<div class="model">
+
+<strong>ChatGPT</strong>
+
+<small>OpenAI</small>
+
+</div>
+
+<div class="model">
+
+<strong>Claude</strong>
+
+<small>Anthropic</small>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Nuevo debate</h2>
+
+<label>Elige el modo</label>
+
+<select id="mode">
+
+<option value="debate">Modo debate</option>
+
+<option value="critico">Modo crítico</option>
+
+</select>
+
+<label>Tema de conversación</label>
+
+<input id="topic" placeholder="Ej. ¿Es mejor estudiar online?">
+
+<label>Intercambios</label>
+
+<select id="turns">
+
+<option>5</option>
+
+</select>
+
+<button onclick="startDebate()">Iniciar debate</button>
+
+</div>
+
+<div class="panel">
+
+<h2>Conversación</h2>
+
+<div id="result">Tu debate aparecerá aquí.</div>
+
+</div>
+
+<footer>AI DEBATE · Versión 1.0</footer>
+
+<script>
+
+function startDebate(){
+
+ const topic=document.getElementById("topic").value.trim();
+
+ const mode=document.getElementById("mode").value;
+
+ const result=document.getElementById("result");
+
+ if(!topic){
+
+  result.textContent="Escribe un tema para comenzar.";
+
+  return;
+
+ }
+
+ result.textContent=
+
+ "Tema: "+topic+
+
+ "\n\nModo: "+mode+
+
+ "\n\nLa conexión con ChatGPT y Claude se configurará en el siguiente paso.";
+
+}
+
+</script>
+
+</body>
+
+</html>
