@@ -1,80 +1,221 @@
 
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Debate</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>AI Debate</title>
 
-  <style>
-    body {
-      background: #101018;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 25px 15px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .container {
-      max-width: 500px;
-      margin: 40px auto;
-      background: #1d1d2b;
-      padding: 25px;
-      border-radius: 15px;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  background: #090d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-    input, select, button {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px;
-      margin: 10px 0;
-      border-radius: 8px;
-      border: none;
-      font-size: 16px;
-    }
+.container {
+  max-width: 650px;
+  margin: auto;
+}
 
-    button {
-      background: #6955e8;
-      color: white;
-      font-weight: bold;
-    }
+header {
+  text-align: center;
+  padding: 25px 0;
+}
 
-    #result {
-      margin-top: 20px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      text-align: left;
-    }
-  </style>
+header h1 {
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #8994ad;
+  font-size: 13px;
+}
+
+.panel {
+  background: #151d2e;
+  border: 1px solid #26334c;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 17px;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #b7c3d9;
+  font-size: 13px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #35435e;
+  border-radius: 9px;
+  background: #0c1424;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.main-button {
+  width: 100%;
+  margin-top: 22px;
+  background: linear-gradient(90deg, #315eea, #7655e8);
+  color: white;
+}
+
+.main-button:active {
+  opacity: 0.8;
+}
+
+.participants {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.participant {
+  background: #151d2e;
+  border: 1px solid #35435e;
+  border-radius: 13px;
+  padding: 17px 10px;
+  text-align: center;
+}
+
+.participant h3 {
+  margin: 5px 0;
+}
+
+.participant p {
+  color: #8994ad;
+  font-size: 12px;
+}
+
+#result {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  color: #dce5f5;
+}
+
+.secondary-button {
+  background: #263650;
+  color: white;
+  margin-top: 12px;
+  width: 100%;
+}
+
+footer {
+  text-align: center;
+  color: #66738d;
+  font-size: 11px;
+  padding: 20px;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="container">
-    <h1>AI DEBATE</h1>
-    <p>Enfrenta ideas. Analiza argumentos. Descubre la verdad.</p>
+<div class="container">
 
-    <input
-      type="text"
-      id="topic"
-      placeholder="Escribe el tema del debate"
-    >
+<header>
+  <h1>AI DEBATE</h1>
+  <p>DOS INTELIGENCIAS. UN DEBATE.</p>
+</header>
 
-    <select id="mode">
-      <option value="debate">Modo debate</option>
-      <option value="critico">Modo crítico</option>
-    </select>
+<div class="panel">
 
-    <button type="button" onclick="startDebate()">
-  COMENZAR DEBATE
-</button>
+  <h2>Configurar debate</h2>
 
-    <div id="result"></div>
+  <label for="topic">Tema del debate</label>
+  <input id="topic" type="text"
+  placeholder="Escribe un tema...">
+
+  <label for="mode">Modo de debate</label>
+  <select id="mode">
+    <option value="debate">Debate</option>
+    <option value="critico">Crítico</option>
+  </select>
+
+  <label for="turns">Número de intercambios</label>
+  <select id="turns">
+    <option value="5">5 intercambios</option>
+  </select>
+
+  <button class="main-button"
+  onclick="startDebate()">
+    INICIAR DEBATE
+  </button>
+
+</div>
+
+<div class="participants">
+
+  <div class="participant">
+    <h3>ChatGPT</h3>
+    <p>Participante 1</p>
   </div>
 
-  <script>
-window.startDebate = function() {
+  <div class="participant">
+    <h3>Claude</h3>
+    <p>Participante 2</p>
+  </div>
+
+</div>
+
+<div class="panel">
+  <h2>Resultado</h2>
+  <div id="result">
+    Tu debate aparecerá aquí.
+  </div>
+
+  <button class="secondary-button"
+  onclick="copyResult()">
+    COPIAR RESULTADO
+  </button>
+
+  <button class="secondary-button"
+  onclick="resetDebate()">
+    REINICIAR
+  </button>
+</div>
+
+<footer>
+  AI DEBATE · VERSIÓN 1.0
+  <br><br>
+  Interfaz de demostración. IA aún no conectada.
+</footer>
+
+</div>
+
+<script>
+function startDebate() {
+
   const topic = document.getElementById("topic").value.trim();
   const mode = document.getElementById("mode").value;
   const result = document.getElementById("result");
@@ -85,11 +226,32 @@ window.startDebate = function() {
   }
 
   result.textContent =
-    "NUEVO DEBATE\n\n" +
+    "DEBATE PREPARADO\n\n" +
     "Tema: " + topic + "\n\n" +
     "Modo: " + mode + "\n\n" +
-    "La interfaz funciona. Falta conectar ChatGPT y Claude.";
-};
+    "Intercambios: 5\n\n" +
+    "ChatGPT y Claude están preparados para participar.\n\n" +
+    "La conexión real con ambos modelos se añadirá en una futura versión.";
+}
+
+function copyResult() {
+  const text = document.getElementById("result").textContent;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Resultado copiado."))
+      .catch(() => alert("No se pudo copiar el resultado."));
+  } else {
+    alert("La función de copiar no está disponible en este navegador.");
+  }
+}
+
+function resetDebate() {
+  document.getElementById("topic").value = "";
+  document.getElementById("mode").value = "debate";
+  document.getElementById("result").textContent =
+    "Tu debate aparecerá aquí.";
+}
 </script>
 
 </body>
