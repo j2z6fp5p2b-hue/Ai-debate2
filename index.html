@@ -106,20 +106,37 @@ footer{text-align:center;color:#777;margin-top:35px}
 <footer>AI DEBATE · Versión 1.0</footer>
 
 <script>
-function startDebate(){
- const topic=document.getElementById("topic").value.trim();
- const mode=document.getElementById("mode").value;
- const result=document.getElementById("result");
+
+async function startDebate(){
+ const topic = document.getElementById("topic").value.trim();
+ const mode = document.getElementById("mode").value;
+ const result = document.getElementById("result");
 
  if(!topic){
-  result.textContent="Escribe un tema para comenzar.";
-  return;
+   result.textContent = "Escribe un tema para comenzar.";
+   return;
  }
 
- result.textContent=
- "Tema: "+topic+
- "\n\nModo: "+mode+
- "\n\nLa conexión con ChatGPT y Claude se configurará en el siguiente paso.";
+ result.textContent = "Preparando el debate...";
+
+ const instructions = mode === "debate"
+   ? "Actúa como moderador y plantea argumentos a favor y en contra del tema."
+   : "Analiza críticamente el tema, identifica errores y presenta contraargumentos.";
+
+ result.innerHTML = `
+   <h3>Nuevo debate</h3>
+   <p><b>Tema:</b> ${escapeHTML(topic)}</p>
+   <p><b>Modo:</b> ${escapeHTML(mode)}</p>
+   <p><b>Instrucciones:</b> ${escapeHTML(instructions)}</p>
+   <p>La interfaz está preparada. Falta conectar las API de ChatGPT y Claude.</p>
+ `;
+}
+
+function escapeHTML(text){
+ return text.replace(/[&<>"']/g, c => ({
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#39;"
+ }[c]));
 }
 </script>
 
