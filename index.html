@@ -1,144 +1,101 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Debate</title>
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:24px;
-  background:#0b0d14;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-header{text-align:center;margin:25px 0 35px}
-header h1{font-size:30px;color:#a78bfa}
-header p{color:#999}
-.panel{
-  background:#171b28;
-  padding:20px;
-  border-radius:18px;
-  margin-bottom:18px;
-}
-.models{display:flex;gap:12px}
-.model{
-  flex:1;
-  background:#252b3c;
-  padding:16px 8px;
-  border-radius:14px;
-  text-align:center;
-}
-.model strong{display:block;margin-bottom:8px}
-label{display:block;margin:15px 0 8px}
-input,select{
-  width:100%;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid #41475b;
-  background:#0e1220;
-  color:white;
-  font-size:16px;
-}
-button{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:12px;
-  background:#8b5cf6;
-  color:white;
-  font-size:16px;
-  font-weight:bold;
-  margin-top:15px;
-}
-#result{line-height:1.6;color:#ddd}
-footer{text-align:center;color:#777;margin-top:35px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Debate</title>
+
+  <style>
+    body {
+      background: #101018;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #1d1d2b;
+      padding: 25px;
+      border-radius: 15px;
+    }
+
+    input, select, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #6955e8;
+      color: white;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-<h1>AI DEBATE</h1>
-<p>Dos inteligencias artificiales. Una conversación.</p>
-</header>
+  <div class="container">
+    <h1>AI DEBATE</h1>
+    <p>Enfrenta ideas. Analiza argumentos. Descubre la verdad.</p>
 
-<div class="panel">
-<h2>Participantes</h2>
-<div class="models">
-<div class="model">
-<strong>ChatGPT</strong>
-<small>OpenAI</small>
-</div>
-<div class="model">
-<strong>Claude</strong>
-<small>Anthropic</small>
-</div>
-</div>
-</div>
+    <input
+      type="text"
+      id="topic"
+      placeholder="Escribe el tema del debate"
+    >
 
-<div class="panel">
-<h2>Nuevo debate</h2>
+    <select id="mode">
+      <option value="debate">Modo debate</option>
+      <option value="critico">Modo crítico</option>
+    </select>
 
-<label>Elige el modo</label>
-<select id="mode">
-<option value="debate">Modo debate</option>
-<option value="critico">Modo crítico</option>
-</select>
+    <button type="button" onclick="startDebate()">
+      COMENZAR DEBATE
+    </button>
 
-<label>Tema de conversación</label>
-<input id="topic" placeholder="Ej. ¿Es mejor estudiar online?">
+    <div id="result"></div>
+  </div>
 
-<label>Intercambios</label>
-<select id="turns">
-<option>5</option>
-</select>
+  <script>
+    function startDebate() {
+      const topic = document.getElementById("topic").value.trim();
+      const mode = document.getElementById("mode").value;
+      const result = document.getElementById("result");
 
-<button onclick="startDebate()">Iniciar debate</button>
-</div>
+      if (!topic) {
+        result.textContent = "Escribe un tema para comenzar.";
+        return;
+      }
 
-<div class="panel">
-<h2>Conversación</h2>
-<div id="result">Tu debate aparecerá aquí.</div>
-</div>
+      const instructions = mode === "debate"
+        ? "Presentar argumentos a favor y en contra."
+        : "Analizar críticamente el tema y detectar errores.";
 
-<footer>AI DEBATE · Versión 1.0</footer>
-
-<script>
-
-async function startDebate(){
- const topic = document.getElementById("topic").value.trim();
- const mode = document.getElementById("mode").value;
- const result = document.getElementById("result");
-
- if(!topic){
-   result.textContent = "Escribe un tema para comenzar.";
-   return;
- }
-
- result.textContent = "Preparando el debate...";
-
- const instructions = mode === "debate"
-   ? "Actúa como moderador y plantea argumentos a favor y en contra del tema."
-   : "Analiza críticamente el tema, identifica errores y presenta contraargumentos.";
-
- result.innerHTML = `
-   <h3>Nuevo debate</h3>
-   <p><b>Tema:</b> ${escapeHTML(topic)}</p>
-   <p><b>Modo:</b> ${escapeHTML(mode)}</p>
-   <p><b>Instrucciones:</b> ${escapeHTML(instructions)}</p>
-   <p>La interfaz está preparada. Falta conectar las API de ChatGPT y Claude.</p>
- `;
-}
-
-function escapeHTML(text){
- return text.replace(/[&<>"']/g, c => ({
-   "&":"&amp;","<":"&lt;",">":"&gt;",
-   '"':"&quot;","'":"&#39;"
- }[c]));
-}
-</script>
+      result.textContent =
+        "NUEVO DEBATE\n\n" +
+        "Tema: " + topic + "\n\n" +
+        "Modo: " + mode + "\n\n" +
+        "Instrucciones: " + instructions + "\n\n" +
+        "La interfaz funciona. Falta conectar ChatGPT y Claude.";
+    }
+  </script>
 
 </body>
 </html>
