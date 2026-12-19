@@ -66,36 +66,31 @@
       <option value="critico">Modo crítico</option>
     </select>
 
-    <button type="button" onclick="alert('El botón funciona')">
-  COMPROBAR BOTÓN
+    <button type="button" onclick="startDebate()">
+  COMENZAR DEBATE
 </button>
 
     <div id="result"></div>
   </div>
 
   <script>
-    function startDebate() {
-      const topic = document.getElementById("topic").value.trim();
-      const mode = document.getElementById("mode").value;
-      const result = document.getElementById("result");
+window.startDebate = function() {
+  const topic = document.getElementById("topic").value.trim();
+  const mode = document.getElementById("mode").value;
+  const result = document.getElementById("result");
 
-      if (!topic) {
-        result.textContent = "Escribe un tema para comenzar.";
-        return;
-      }
+  if (!topic) {
+    result.textContent = "Escribe un tema para comenzar.";
+    return;
+  }
 
-      const instructions = mode === "debate"
-        ? "Presentar argumentos a favor y en contra."
-        : "Analizar críticamente el tema y detectar errores.";
-
-      result.textContent =
-        "NUEVO DEBATE\n\n" +
-        "Tema: " + topic + "\n\n" +
-        "Modo: " + mode + "\n\n" +
-        "Instrucciones: " + instructions + "\n\n" +
-        "La interfaz funciona. Falta conectar ChatGPT y Claude.";
-    }
-  </script>
+  result.textContent =
+    "NUEVO DEBATE\n\n" +
+    "Tema: " + topic + "\n\n" +
+    "Modo: " + mode + "\n\n" +
+    "La interfaz funciona. Falta conectar ChatGPT y Claude.";
+};
+</script>
 
 </body>
 </html>
